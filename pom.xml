@@ -107,6 +107,12 @@
 			<artifactId>testcontainers-postgresql</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.assertj</groupId>
+			<artifactId>assertj-db</artifactId>
+			<version>2.0.2</version> <!-- use latest version -->
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
