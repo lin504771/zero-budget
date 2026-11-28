@@ -1,0 +1,29 @@
+name: CI
+
+# Run on every push to any branch, and on pull requests targeting main.
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    # GitHub-hosted Ubuntu runners have Docker installed, which Testcontainers needs.
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          # Caches ~/.m2/repository keyed on pom.xml so dependencies aren't re-downloaded every run.
+          cache: maven
+
+      # Compiles, runs unit + Testcontainers integration tests, and packages the jar.
+      # -B (batch mode) disables interactive prompts and colored output for cleaner CI logs.
+      - name: Build and test
+        run: ./mvnw -B verify
